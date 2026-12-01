@@ -273,6 +273,7 @@ export default defineConfig({
 									collapsed: true,
 									items: [
 										{ label: 'Overview', link: 'learnings/mba/innovation-and-new-business-planning', translations: { de: 'Übersicht' } },
+										{ label: 'Team Case Papers', link: 'learnings/mba/innovation-and-new-business-planning/team-case-papers', translations: { de: 'Team-Fallarbeiten' } },
 										{ label: '1 · Adoption & Diffusion', link: 'learnings/mba/innovation-and-new-business-planning/01-adoption-and-diffusion', translations: { de: '1 · Adoption & Diffusion' } },
 										{ label: '2 · Recipients', link: 'learnings/mba/innovation-and-new-business-planning/02-communication-recipients', translations: { de: '2 · Empfänger' } },
 										{ label: '3 · Objectives & Messages', link: 'learnings/mba/innovation-and-new-business-planning/03-communication-objectives-and-messages', translations: { de: '3 · Ziele & Botschaften' } },
