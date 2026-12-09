@@ -7,8 +7,9 @@ A professional portfolio and learning journal built with [Astro](https://astro.b
 ### Resume
 A structured, interactive resume built with Starlight components:
 - **Overview** - Professional summary, skills (tabbed by category with colour-coded badges), and key achievements (card grid)
-- **Experience** - Full career timeline (2015-present) using the Steps component, with quantified bullet points for each of 8 roles
-- **Education & Certifications** - Three academic degrees and 20+ professional certifications, organised by category
+- **Experience** - Full career timeline (2015-present) using the Steps component, with quantified bullet points for each of 10 roles
+- **Education & Certifications** - Three academic degrees and 59 professional certifications, organised by category
+- **Master CV (PDF)** - `public/downloads/Ravi_Chaudhary_Master_CV.pdf` (English) and `Ravi_Chaudhary_Master_Lebenslauf.pdf` (German), generated from `cv/master-cv.html` and `cv/master-cv-de.html` (print-optimised A4), linked from the resume pages and the home page
 
 ### Learnings
 A growing knowledge base of notes from formal and informal learning:
@@ -30,26 +31,27 @@ A growing knowledge base of notes from formal and informal learning:
 
 ```
 ravi-chaudhary/
+├── cv/
+│   ├── master-cv.html          # Print-optimised A4 source of the master CV
+│   └── og-image.svg            # Source of the Open Graph share image (public/og-image.png)
 ├── public/
 │   ├── favicon.svg
-│   └── ravi_passport.jpg        # Profile photo (referenced by resume pages)
+│   ├── og-image.png            # 1200x630 social preview image
+│   ├── robots.txt              # Allows crawling, points to the sitemap
+│   └── downloads/              # Published PDFs and course downloads (incl. the master CV)
 ├── src/
-│   ├── assets/                  # Astro-optimised static assets
 │   ├── content/
 │   │   └── docs/
 │   │       ├── index.mdx        # Home landing page (splash template)
-│   │       ├── resume/
-│   │       │   ├── index.mdx    # Resume overview - summary, skills, achievements
-│   │       │   ├── experience.mdx  # Career timeline (Steps component)
-│   │       │   └── education.mdx   # Degrees + certifications
-│   │       └── learnings/
-│   │           ├── mba/         # MBA subject notes (.md)
-│   │           ├── books/       # Book notes (.md)
-│   │           └── online/      # Online course notes (.md)
+│   │       ├── resume/          # Resume overview, experience timeline, education, certifications
+│   │       ├── projects/        # Project write-ups (method, decisions, outcomes)
+│   │       ├── learnings/       # MBA subjects, book notes, online courses, workshops, German course
+│   │       └── de/              # German translations of the same sections
 │   ├── styles/
-│   │   └── custom.css           # Brand colour overrides and component tweaks
+│   │   ├── custom.css           # Brand colours, diagram toolkit, project page styles
+│   │   └── german.css           # Styles for the German practice drills
 │   └── content.config.ts        # Astro content collection config
-├── astro.config.mjs             # Starlight theme config + sidebar structure
+├── astro.config.mjs             # Starlight config, head/SEO tags, sidebar structure
 ├── package.json
 └── tsconfig.json
 ```
@@ -78,4 +80,4 @@ npm run preview
 
 ## Sidebar Navigation
 
-Configured in `astro.config.mjs`. The Resume section is auto-generated from the `resume/` directory; order and labels are controlled via frontmatter (`sidebar.order` and `sidebar.label`).
+Configured in `astro.config.mjs`. The Resume and Projects sections are auto-generated from their directories; order and labels are controlled via frontmatter (`sidebar.order` and `sidebar.label`). The Learnings tree is curated by hand so its grouped labels and German translations stay under control.

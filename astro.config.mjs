@@ -101,6 +101,47 @@ export default defineConfig({
 					},
 				},
 				{
+					tag: 'meta',
+					attrs: { property: 'og:image', content: 'https://www.ravichaudhary.eu/og-image.png' },
+				},
+				{
+					tag: 'meta',
+					attrs: { property: 'og:image:width', content: '1200' },
+				},
+				{
+					tag: 'meta',
+					attrs: { property: 'og:image:height', content: '630' },
+				},
+				{
+					tag: 'meta',
+					attrs: { property: 'og:image:alt', content: 'Ravi Chaudhary - Data Analytics, Compliance and Maritime Decarbonisation' },
+				},
+				{
+					tag: 'meta',
+					attrs: { name: 'twitter:image', content: 'https://www.ravichaudhary.eu/og-image.png' },
+				},
+				{
+					// Person schema so search engines understand who this site belongs to.
+					tag: 'script',
+					attrs: { type: 'application/ld+json' },
+					content: JSON.stringify({
+						'@context': 'https://schema.org',
+						'@type': 'Person',
+						name: 'Ravi Chaudhary',
+						url: 'https://www.ravichaudhary.eu',
+						jobTitle: 'MBA candidate and working student in maritime decarbonisation; data analytics and compliance professional',
+						address: { '@type': 'PostalAddress', addressLocality: 'Hamburg', addressCountry: 'DE' },
+						sameAs: ['https://linkedin.com/in/ravi--chaudhary'],
+						alumniOf: [
+							{ '@type': 'CollegeOrUniversity', name: 'Hamburg University of Technology (TUHH)' },
+							{ '@type': 'CollegeOrUniversity', name: 'NIT Northern Institute of Technology Management' },
+							{ '@type': 'CollegeOrUniversity', name: 'PEC University of Technology' },
+							{ '@type': 'CollegeOrUniversity', name: 'National Institute of Technology Hamirpur' },
+						],
+						knowsLanguage: ['en', 'hi', 'de'],
+					}),
+				},
+				{
 					// No service worker is registered any more. An earlier one cached
 					// the HTML of "/" and "/resume/" cache-first and never revalidated,
 					// so visitors were served months-old pages that referenced deleted,
@@ -127,7 +168,7 @@ export default defineConfig({
 					autogenerate: { directory: 'projects' },
 				},
 				{
-					label: 'Learnings', translations: { de: 'Lernmaterial' },
+					label: 'Learnings', translations: { de: 'Lernen' },
 					collapsed: false,
 					items: [
 						{ label: 'Overview', link: 'learnings', translations: { de: 'Übersicht' } },
